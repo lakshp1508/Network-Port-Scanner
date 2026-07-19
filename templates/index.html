@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Port Scanner</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h2>🌐 Network Port Scanner</h2>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Target Host</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="host"
+                        placeholder="Example: scanme.nmap.org"
+                        required>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">Start Port</label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            name="start"
+                            value="1"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">End Port</label>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            name="end"
+                            value="100"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button class="btn btn-success">
+                    Scan Ports
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+            <h4>Scan Results</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                <tr>
+                    <th>Port</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% if results %}
+
+                    {% for result in results %}
+
+                    <tr>
+
+                        <td>{{ result.port }}</td>
+
+                        <td>{{ result.service }}</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                {{ result.status }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="3" class="text-center">
+
+                        No open ports found.
+
+                    </td>
+
+                </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

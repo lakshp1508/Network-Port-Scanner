@@ -1,0 +1,63 @@
+body{
+    background:#f4f6f9;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+    max-width:1000px;
+}
+
+.card{
+    border:none;
+    border-radius:12px;
+}
+
+.card-header{
+    font-weight:bold;
+}
+
+.table{
+    margin-top:10px;
+}
+
+.table th{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.btn{
+    border-radius:8px;
+}
+
+.badge{
+    font-size:14px;
+    padding:8px 12px;
+}
+
+.form-control{
+    border-radius:8px;
+}
+
+.form-control:focus{
+    border-color:#0d6efd;
+    box-shadow:none;
+}
+
+.card:hover{
+    transition:0.3s;
+    transform:translateY(-2px);
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.table-hover tbody tr:hover{
+    background:#eef5ff;
+}
+
+h2,h4{
+    margin:0;
+}
